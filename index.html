@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabor Fit — Culinária saudável e inclusiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F3EC;
+      --surface: #FFFFFF;
+      --surface-warm: #EFE9DD;
+      --primary: #375E47;
+      --primary-dark: #284735;
+      --primary-soft: #E3EDE6;
+      --terracotta: #B96B49;
+      --cocoa: #2B1D14;
+      --text: #3A2E26;
+      --muted: #6F635B;
+      --border: #E5DEC9;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1CA64F;
+      --shadow-soft: 0 14px 34px rgba(43, 29, 20, 0.06);
+      --shadow-card: 0 6px 20px rgba(43, 29, 20, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Fraunces', serif;
+      color: var(--cocoa);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 249, 244, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(55, 94, 71, 0.2);
+    }
+    .brand-icon svg { width: 20px; height: 20px; }
+    .brand-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--cocoa);
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-menu {
+      display: none;
+      gap: 24px;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-menu a:hover { color: var(--primary); }
+
+    .bag-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 14px rgba(55, 94, 71, 0.2);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .bag-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .bag-icon-svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .bag-count {
+      background: var(--terracotta);
+      color: #fff;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .nav-menu { display: flex; }
+      body { padding-bottom: 0; }
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 1. BANNER DE NOVIDADES NO TOPO */
+    .novidades-wrapper {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 16px 20px 14px;
+      box-shadow: var(--shadow-soft);
+    }
+    .novidades-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .novidades-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+    .novidades-title-row h2 {
+      font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .novidades-title-row h2 span { color: var(--primary); }
+    .novidades-line {
+      height: 1px;
+      background: var(--border);
+      flex: 1;
+      min-width: 24px;
+      display: none;
+    }
+    @media (min-width: 720px) { .novidades-line { display: block; } }
+    .novidades-subtitle {
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+      border-radius: 18px;
+      position: relative;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .carousel-viewport:active { cursor: grabbing; }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .carousel-track.dragging { transition: none; }
+
+    .banner-slide {
+      min-width: 100%;
+      background: linear-gradient(95deg, #EFE9DC 0%, #E7DFD0 52%, #DFD5C3 100%);
+      border-radius: 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      overflow: hidden;
+      position: relative;
+      height: 215px;
+    }
+    @media (min-width: 780px) {
+      .banner-slide {
+        grid-template-columns: 1.05fr 1.15fr;
+        height: 230px;
+      }
+    }
+    .banner-content {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+      z-index: 2;
+    }
+    @media (min-width: 780px) {
+      .banner-content { padding: 20px 20px 20px 36px; }
+    }
+    .pill-lancamento {
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .banner-content h3 {
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 6px;
+      color: var(--cocoa);
+    }
+    .banner-content p {
+      color: var(--text);
+      font-size: 0.86rem;
+      line-height: 1.4;
+      max-width: 390px;
+      margin-bottom: 12px;
+      opacity: 0.9;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+    }
+    .btn-ver-produto {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-ver-produto:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    .banner-img-side {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      display: none;
+    }
+    @media (min-width: 780px) {
+      .banner-img-side { display: block; }
+      .banner-img-side::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, #E7DFD0 0%, rgba(231, 223, 208, 0) 22%);
+        z-index: 1;
+        pointer-events: none;
+      }
+    }
+    .banner-img-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .dots-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .dot-pill {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: #D4C8B8;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dot-pill.active {
+      width: 22px;
+      background: var(--primary);
+    }
+
+    /* 2. SEÇÃO HERO ("DOCES INCRÍVEIS, 100% LIVRES...") */
+    .hero-section {
+      padding: 40px 0 34px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .hero-grid { grid-template-columns: 1.18fr 0.82fr; }
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero-left h1 {
+      font-size: clamp(2.1rem, 4vw, 3.05rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 16px;
+      color: var(--cocoa);
+    }
+    .hero-left h1 span { color: var(--primary); }
+    .hero-left p {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 530px;
+      margin-bottom: 20px;
+      line-height: 1.58;
+    }
+    .hero-left p strong { color: var(--cocoa); }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .hero-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cocoa);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot-green { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+    .dot-terra { width: 7px; height: 7px; border-radius: 50%; background: var(--terracotta); }
+    .dot-gold { width: 7px; height: 7px; border-radius: 50%; background: #D4A017; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-hero-dark {
+      background: var(--cocoa);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.18s, transform 0.15s;
+    }
+    .btn-hero-dark:hover { background: #180F0A; transform: translateY(-1px); }
+
+    .btn-hero-green {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.18s, transform 0.15s;
+    }
+    .btn-hero-green:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    /* Card Destaque da Direita no Hero */
+    .hero-featured-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+    .featured-ribbon {
+      position: absolute;
+      top: -10px;
+      right: 18px;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      z-index: 2;
+      box-shadow: 0 4px 10px rgba(185, 107, 73, 0.3);
+    }
+    .featured-img-box {
+      position: relative;
+      height: 195px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .featured-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .featured-img-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--cocoa);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .hero-featured-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hero-featured-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .featured-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .featured-foot small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .featured-foot strong {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--cocoa);
+    }
+    .btn-personalize-soft {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .btn-personalize-soft:hover { background: #D2E3D7; }
+
+    /* 3. SEÇÃO NOSSO CARDÁPIO INCLUSIVO + BUSCA + FILTROS */
+    .catalog-section {
+      padding-top: 34px;
+    }
+    .catalog-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .kicker-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .catalog-top-row h2 {
+      font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+    }
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 270px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+    .search-box span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s;
+    }
+    .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .filter-btn.active {
+      background: var(--cocoa);
+      border-color: var(--cocoa);
+      color: #fff;
+    }
+
+    /* Faixa de Sessão: Bolos Ingleses na Caixinha */
+    .section-banner-bar {
+      margin-top: 22px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .section-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-mini-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .section-banner-left h2 {
+      font-size: 1.06rem;
+      font-weight: 700;
+    }
+    .section-banner-left p {
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+    .section-pill-note {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Grade de 3 Colunas de Produtos */
+    .products-3col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 680px) {
+      .products-3col { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 980px) {
+      .products-3col { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .prod-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
+    .prod-img-wrap {
+      position: relative;
+      height: 168px;
+      overflow: hidden;
+    }
+    .prod-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .prod-top-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--cocoa);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .prod-top-badge.dark {
+      background: var(--cocoa);
+      color: #fff;
+    }
+    .prod-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .diet-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .diet-tags span { color: var(--primary); }
+    .diet-tags span.terra { color: var(--terracotta); }
+    .diet-tags span.gold { color: #B8860B; }
+
+    .prod-body h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      line-height: 1.25;
+    }
+    .prod-body p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.42;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .prod-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .prod-price-box small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .prod-price-box strong {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--cocoa);
+    }
+    .prod-price-box strong span {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .btn-card-action {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.18s;
+    }
+    .btn-card-action:hover { background: var(--primary-dark); }
+    .btn-card-action.cocoa { background: var(--cocoa); }
+    .btn-card-action.cocoa:hover { background: #180F0A; }
+
+    /* Seção "Por que escolher a Sabor Fit?" */
+    .why-section {
+      margin-top: 48px;
+      padding-top: 32px;
+      padding-bottom: 44px;
+      border-top: 1px solid var(--border);
+    }
+    .why-header {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+    .why-header h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      margin-bottom: 6px;
+    }
+    .why-header p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .why-4col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .why-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .why-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+    .why-card h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .why-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Footer Marrom Escuro */
+    footer {
+      background: var(--cocoa);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.8rem;
+      padding: 24px 20px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-brand strong {
+      color: #fff;
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      display: block;
+    }
+    .footer-right {
+      text-align: right;
+    }
+    @media (max-width: 640px) {
+      .footer-right { text-align: left; }
+    }
+
+    /* POPUP MODAL CENTRALIZADO DO BOLO DE ANIVERSÁRIO (IGUAL AO PRINT) */
+    .cake-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 24, 18, 0.52);
+      backdrop-filter: blur(3px);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .cake-modal-backdrop.open { display: flex; }
+
+    .cake-modal {
+      width: 100%;
+      max-width: 670px;
+      max-height: 92vh;
+      background: var(--surface);
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(27, 17, 11, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalPop 0.22s ease-out;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .cake-modal-head {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .cake-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cake-head-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+    .cake-head-left h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .cake-head-left small {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .btn-close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s;
+    }
+    .btn-close-x:hover { background: var(--bg); color: var(--cocoa); }
+
+    .cake-modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .cake-step-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--cocoa);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .cake-step-title span.req { color: var(--terracotta); }
+
+    /* Passo 1: Tamanhos (3 colunas) */
+    .aro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 11px;
+    }
+    .aro-card {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .aro-card:hover { border-color: #9FB9A9; }
+    .aro-card.selected {
+      border-color: var(--primary);
+      background: #F4F9F5;
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .aro-card strong { display: block; font-size: 0.92rem; font-weight: 800; color: var(--cocoa); }
+    .aro-card small { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 5px; }
+    .aro-card .aro-price { font-size: 0.96rem; font-weight: 800; color: var(--primary); }
+
+    /* Passos 2 e 3: Opções em 2 colunas com radio círculo */
+    .options-2col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 540px) {
+      .options-2col { grid-template-columns: 1fr 1fr; }
+    }
+    .choice-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--cocoa);
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .choice-btn:hover { border-color: #9FB9A9; }
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background: #F4F9F5;
+      font-weight: 700;
+    }
+    .radio-ring {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1.5px solid #C6BEB2;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .choice-btn.selected .radio-ring {
+      border-color: var(--primary);
+    }
+    .choice-btn.selected .radio-ring::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    /* Passo 4: Toppings Box */
+    .topping-box {
+      border: 1px solid var(--border);
+      background: #FAF8F4;
+      border-radius: 16px;
+      padding: 15px 16px;
+    }
+    .topping-box h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+    .topping-box p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .topping-toggle-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .topping-opt-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .topping-opt-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .topping-extra-area { display: none; margin-top: 8px; }
+    .topping-extra-area.open { display: block; }
+    .topping-extra-area textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+    .chips-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .mini-chip {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cake-modal-foot {
+      padding: 15px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .cake-modal-foot small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .cake-modal-foot strong {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .btn-add-pedido {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s;
+    }
+    .btn-add-pedido:hover { background: var(--primary-dark); }
+
+    /* Drawer Sacola & WhatsApp */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 20, 15, 0.48);
+      z-index: 80;
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 450px;
+      background: var(--surface);
+      height: 100%;
+      overflow-y: auto;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .close-drawer {
+      background: var(--surface-warm);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .field-block { margin-bottom: 12px; }
+    .field-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--cocoa);
+      margin-bottom: 5px;
+    }
+    select, input[type="text"], input[type="date"], input[type="time"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+    .bag-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+    .bag-row strong { display: block; font-size: 0.9rem; }
+    .bag-row small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .qty-ctrl { display: flex; align-items: center; gap: 7px; }
+    .qty-b {
+      width: 25px;
+      height: 25px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wpp-preview {
+      background: #EAF8F0;
+      border: 1px solid #BCE5CC;
+      border-radius: 13px;
+      padding: 11px;
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      color: #1B4332;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #0B3B1E;
+      border: none;
+      padding: 14px 16px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-whatsapp:hover { background: var(--whatsapp-dark); color: #fff; }
+
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--cocoa);
+      color: #fff;
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 45;
+    }
+    @media (min-width: 900px) { .mobile-bar { display: none; } }
+
+    .btn-green {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      background: var(--cocoa);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.22s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Sabor Fit</div>
+          <div class="brand-sub">Culinária saudável e inclusiva</div>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#catalogo">Cardápio</a>
+        <a href="javascript:void(0)" onclick="abrirModalBolo()">Bolos de Aniversário</a>
+        <a href="#catalogo">Bolos na Caixinha</a>
+        <a href="#ingredientes">Nossos Ingredientes</a>
+      </nav>
+
+      <button type="button" class="bag-btn" onclick="abrirSacola()">
+        <svg class="bag-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+          <path d="M3 6h18"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        Sacola
+        <span class="bag-count" id="topCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. BANNER DE NOVIDADES NO TOPO -->
+    <div class="novidades-wrapper">
+      <div class="novidades-header">
+        <div class="novidades-title-row">
+          <h2>✨ <span>Novidades</span> da Sabor Fit</h2>
+          <div class="novidades-line"></div>
+        </div>
+        <span class="novidades-subtitle">Confira nossos lançamentos e promoções da semana!</span>
+      </div>
+
+      <div class="carousel-viewport" id="carouselViewport">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Slide 1 -->
+          <div class="banner-slide">
+            <div class="banner-content">
+              <span class="pill-lancamento">Lançamento</span>
+              <h3>Bolo Fit de Pistache</h3>
+              <p>Massa fofinha, recheio cremoso e todo o sabor do pistache, sem açúcar refinado e sem glúten.</p>
+              <button type="button" class="btn-ver-produto" onclick="adicionarProduto('nov_pistache', 'Bolo Fit de Pistache (Lançamento)', 68)">
+                Ver Produto →
+              </button>
+            </div>
+            <div class="banner-img-side">
+              <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=85" alt="Bolo Fit de Pistache">
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="banner-slide">
+            <div class="banner-content">
+              <span class="pill-lancamento">Promoção da Semana</span>
+              <h3>Caixinha Cacau 70% & Avelã</h3>
+              <p>Bolo inglês compridinho super úmido com calda cremosa zero açúcar — de R$ 48,00 por R$ 38,00.</p>
+              <button type="button" class="btn-ver-produto" onclick="adicionarProduto('promo_cacau', 'Promo: Caixinha Cacau 70% & Avelã', 38)">
+                Ver Produto →
+              </button>
+            </div>
+            <div class="banner-img-side">
+              <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=85" alt="Caixinha Cacau 70% & Avelã">
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="banner-slide">
+            <div class="banner-content">
+              <span class="pill-lancamento">Edição Especial</span>
+              <h3>Torta Frutas Vermelhas Fit</h3>
+              <p>Base crocante de amêndoas com creme leve de baunilha e geleia artesanal sem açúcar.</p>
+              <button type="button" class="btn-ver-produto" onclick="adicionarProduto('nov_frutas', 'Torta Frutas Vermelhas Fit', 54)">
+                Ver Produto →
+              </button>
+            </div>
+            <div class="banner-img-side">
+              <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85" alt="Torta Frutas Vermelhas Fit">
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="banner-slide">
+            <div class="banner-content">
+              <span class="pill-lancamento">Combo da Semana</span>
+              <h3>Caixa 12 Docinhos Gourmet</h3>
+              <p>Brigadeiro belga, beijinho de coco fresco e cajuzinho proteico — zero lactose e sem glúten.</p>
+              <button type="button" class="btn-ver-produto" onclick="adicionarProduto('promo_doces', 'Combo: Caixa 12 Docinhos Gourmet', 42)">
+                Ver Produto →
+              </button>
+            </div>
+            <div class="banner-img-side">
+              <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1000&q=85" alt="Caixa 12 Docinhos Gourmet">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dots-bar" id="dotsBar">
+        <button type="button" class="dot-pill active" aria-label="Slide 1" onclick="irParaSlide(0)"></button>
+        <button type="button" class="dot-pill" aria-label="Slide 2" onclick="irParaSlide(1)"></button>
+        <button type="button" class="dot-pill" aria-label="Slide 3" onclick="irParaSlide(2)"></button>
+        <button type="button" class="dot-pill" aria-label="Slide 4" onclick="irParaSlide(3)"></button>
+      </div>
+    </div>
+
+    <!-- 2. SEÇÃO HERO ("DOCES INCRÍVEIS, 100% LIVRES...") -->
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-pill">🌿 Feito artesanalmente para todos celebrarem</div>
+          <h1>Doces incríveis, <span>100% livres</span> de açúcar, glúten e lactose.</h1>
+          <p>
+            Na <strong>Sabor Fit</strong>, acreditamos na culinária saudável e inclusiva. Monte o seu bolo de aniversário sob medida, peça nossos famosos bolinhos na caixinha e finalize seu pedido direto pelo WhatsApp.
+          </p>
+
+          <div class="hero-tags">
+            <span class="hero-tag"><i class="dot-green"></i> Zero Açúcar Refinado</span>
+            <span class="hero-tag"><i class="dot-terra"></i> 100% Sem Glúten</span>
+            <span class="hero-tag"><i class="dot-gold"></i> Zero Lactose</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn-hero-dark">Explorar Cardápio ↓</a>
+            <button type="button" class="btn-hero-green" onclick="abrirModalBolo()">🎂 Montar Bolo de Aniversário</button>
+          </div>
+        </div>
+
+        <div class="hero-featured-card">
+          <span class="featured-ribbon">Mais Pedido</span>
+          <div class="featured-img-box">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="Bolo de Aniversário Sob Medida">
+            <span class="featured-img-pill">Personalizável • Massa + Recheio + Toppings</span>
+          </div>
+          <h3>Bolo de Aniversário Sob Medida</h3>
+          <p>Escolha o tamanho ideal para sua festa, combine sua massa favorita com recheios cremosos zero açúcar e peça toppings especiais!</p>
+          <div class="featured-foot">
+            <div>
+              <small>A partir de</small>
+              <strong>R$ 115,00</strong>
+            </div>
+            <button type="button" class="btn-personalize-soft" onclick="abrirModalBolo()">Personalizar Agora →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. NOSSO CARDÁPIO INCLUSIVO -->
+    <section id="catalogo" class="catalog-section">
+      <div class="catalog-top-row">
+        <div>
+          <span class="kicker-label">Feito na hora com carinho</span>
+          <h2>Nosso Cardápio Inclusivo</h2>
+        </div>
+
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="buscaProduto" placeholder="Buscar sabor, bolo, doce..." oninput="renderCatalogo()">
+        </div>
+      </div>
+
+      <div class="filter-pills">
+        <button type="button" class="filter-btn active" onclick="filtrarCatalogo('todos', this)">✨ Todos os Produtos</button>
+        <button type="button" class="filter-btn" onclick="filtrarCatalogo('aniversario', this)">🎂 Bolos de Aniversário</button>
+        <button type="button" class="filter-btn" onclick="filtrarCatalogo('caixinha', this)">🎁 Bolos Ingleses (Caixinha)</button>
+        <button type="button" class="filter-btn" onclick="filtrarCatalogo('doces', this)">🍫 Docinhos & Sobremesas</button>
+      </div>
+
+      <!-- Faixa de Sessão: Bolos Ingleses na Caixinha -->
+      <div class="section-banner-bar">
+        <div class="section-banner-left">
+          <div class="section-mini-icon">🌿</div>
+          <div>
+            <h2>Bolos Ingleses na Caixinha (Formato Compridinho)</h2>
+            <p>Nossos bolinhos compridinhos servidos na caixinha artesanal. Perfeitos para o café da tarde, lanche saudável ou para presentear sem culpa.</p>
+          </div>
+        </div>
+        <span class="section-pill-note">380g a 440g • Prontos para servir</span>
+      </div>
+
+      <!-- Grade de 3 Colunas -->
+      <div class="products-3col" id="catalogoGrid"></div>
+    </section>
+
+    <!-- 4. POR QUE ESCOLHER A SABOR FIT? -->
+    <section id="ingredientes" class="why-section">
+      <div class="why-header">
+        <h2>Por que escolher a Sabor Fit?</h2>
+        <p>Substituímos ingredientes inflamatórios por opções nobres e naturais, sem abrir mão da textura fofinha e do sabor de confeitaria afetiva.</p>
+      </div>
+
+      <div class="why-4col">
+        <div class="why-card">
+          <div class="why-icon">🌿</div>
+          <h3>Inclusão à Mesa</h3>
+          <p>Ideal para diabéticos, celíacos, intolerantes à lactose e para quem busca uma vida mais equilibrada.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🌾</div>
+          <h3>Farinhas Nobres</h3>
+          <p>Utilizamos farinha de amêndoas, aveia sem glúten, coco e arroz integral para massas úmidas e leves.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🍓</div>
+          <h3>Adoçantes Naturais</h3>
+          <p>Adoçados na medida certa com xilitol, eritritol e frutas selecionadas, sem gosto residual.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📲</div>
+          <h3>Pedido Direto & Fácil</h3>
+          <p>Monte tudo no site e envie seu pedido pronto no WhatsApp, sem complicação com cadastros ou cartões.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Marrom Escuro -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand-icon" style="width:34px; height:34px; border-radius:10px;">🌿</div>
+        <div>
+          <strong>Sabor Fit</strong>
+          <span>Culinária saudável e inclusiva • Zero Açúcar, Zero Glúten, Zero Lactose.</span>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div>Pedidos personalizados sob encomenda via WhatsApp: (22) 99728-8868</div>
+        <div>© 2026 Sabor Fit Confeitaria Inclusiva. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JANELA POPUP DO BOLO DE ANIVERSÁRIO (IGUAL AO PRINT) -->
+  <div class="cake-modal-backdrop" id="cakeModalBackdrop" onclick="fecharModalBoloFora(event)">
+    <div class="cake-modal">
+      <div class="cake-modal-head">
+        <div class="cake-head-left">
+          <div class="cake-head-badge">🎂</div>
+          <div>
+            <h3>Monte seu Bolo de Aniversário</h3>
+            <small>100% Zero Açúcar • Sem Glúten • Zero Lactose</small>
+          </div>
+        </div>
+        <button type="button" class="btn-close-x" onclick="fecharModalBolo()" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="cake-modal-body">
+        <!-- 1. Tamanho -->
+        <div>
+          <div class="cake-step-title">1. Escolha o Tamanho do Bolo <span class="req">*</span></div>
+          <div class="aro-grid" id="aroGrid"></div>
+        </div>
+
+        <!-- 2. Massa -->
+        <div>
+          <div class="cake-step-title">2. Sabor da Massa <span class="req">*</span></div>
+          <div class="options-2col" id="massaGrid"></div>
+        </div>
+
+        <!-- 3. Recheio -->
+        <div>
+          <div class="cake-step-title">3. Sabor do Recheio Cremoso <span class="req">*</span></div>
+          <div class="options-2col" id="recheioGrid"></div>
+        </div>
+
+        <!-- 4. Toppings -->
+        <div class="topping-box">
+          <h4>4. Toppings ou Decoração Personalizada?</h4>
+          <p>Cada celebração é única! Marque "Sim" se quiser adicionar frutas, flores, brigadeiros ou topo especial.</p>
+          <div class="topping-toggle-row">
+            <button type="button" class="topping-opt-btn active" id="btnToppingNao" onclick="setQuerTopping(false)">Não, apenas o bolo</button>
+            <button type="button" class="topping-opt-btn" id="btnToppingSim" onclick="setQuerTopping(true)">Sim, quero toppings (+ R$ 15,00)</button>
+          </div>
+          <div class="topping-extra-area" id="toppingExtraArea">
+            <textarea id="modalToppingTexto" rows="2" placeholder="Descreva os toppings desejados (ex: morangos frescos, raspas 70%, castanhas)..." oninput="atualizarTotalModal()"></textarea>
+            <div class="chips-row">
+              <button type="button" class="mini-chip" onclick="addModalChip('Morangos frescos')">+ Morangos frescos</button>
+              <button type="button" class="mini-chip" onclick="addModalChip('Raspas de chocolate 70%')">+ Raspas 70%</button>
+              <button type="button" class="mini-chip" onclick="addModalChip('Castanhas & nozes')">+ Castanhas & nozes</button>
+              <button type="button" class="mini-chip" onclick="addModalChip('Frutas vermelhas')">+ Frutas vermelhas</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cake-modal-foot">
+        <div>
+          <small>Valor Base do Bolo</small>
+          <strong id="modalTotalBolo">R$ 115,00</strong>
+        </div>
+        <button type="button" class="btn-add-pedido" onclick="confirmarBoloNoModal()">
+          ⊕ Adicionar ao Pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra Fixa Mobile -->
+  <div class="mobile-bar">
+    <div>
+      <div style="font-size:0.74rem; opacity:0.85;">Total do pedido</div>
+      <div style="font-weight:800; font-size:1.05rem;" id="mobileTotal">R$ 0,00</div>
+    </div>
+    <button type="button" class="btn-green" onclick="abrirSacola()">Ver Sacola (<span id="mobileCount">0</span>)</button>
+  </div>
+
+  <!-- Drawer Sacola & WhatsApp -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="fecharSacolaFora(event)">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>🛍️ Sua Sacola Sabor Fit</h3>
+        <button type="button" class="close-drawer" onclick="fecharSacola()">✕</button>
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <div style="border-top:1px solid var(--border); padding-top:12px;">
+        <h4 style="margin-bottom:10px; color:var(--cocoa); font-size:0.95rem;">Dados para Entrega / Retirada</h4>
+
+        <div class="field-block">
+          <label class="field-title" for="clienteNome">Seu Nome *</label>
+          <input type="text" id="clienteNome" placeholder="Ex: Maria Oliveira" oninput="atualizarPreviaMensagem()">
+        </div>
+
+        <div class="field-block">
+          <label class="field-title" for="tipoEntrega">Modalidade *</label>
+          <select id="tipoEntrega" onchange="mudarEntrega()">
+            <option value="Entrega">Entrega no endereço (+ R$ 10,00)</option>
+            <option value="Retirada">Retirada no local (Grátis)</option>
+          </select>
+        </div>
+
+        <div class="field-block">
+          <label class="field-title" for="formaPagamento">Pagamento *</label>
+          <select id="formaPagamento" onchange="atualizarPreviaMensagem()">
+            <option value="Pix">Pix</option>
+            <option value="Dinheiro">Dinheiro</option>
+            <option value="Cartão (na entrega)">Cartão (na entrega)</option>
+          </select>
+        </div>
+
+        <div class="field-block" id="enderecoGroup">
+          <label class="field-title" for="clienteEndereco">Endereço Completo *</label>
+          <input type="text" id="clienteEndereco" placeholder="Rua, número, bairro e complemento" oninput="atualizarPreviaMensagem()">
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="field-block">
+            <label class="field-title" for="dataEntrega">Data *</label>
+            <input type="date" id="dataEntrega" onchange="atualizarPreviaMensagem()">
+          </div>
+          <div class="field-block">
+            <label class="field-title" for="horaEntrega">Horário *</label>
+            <input type="time" id="horaEntrega" onchange="atualizarPreviaMensagem()">
+          </div>
+        </div>
+
+        <div class="field-block" style="margin-bottom:0;">
+          <label class="field-title" for="obsPedido">Observações (opcional)</label>
+          <input type="text" id="obsPedido" placeholder="Ex: Interfone, velinha..." oninput="atualizarPreviaMensagem()">
+        </div>
+      </div>
+
+      <div style="background:var(--surface-warm); padding:13px; border-radius:13px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:5px;">
+          <span>Subtotal:</span><span id="cartSubtotal">R$ 0,00</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:7px;">
+          <span>Taxa de entrega:</span><span id="cartFrete">R$ 10,00</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem; color:var(--primary);">
+          <span>Total Final:</span><span id="cartTotal">R$ 0,00</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:0.8rem; font-weight:700; margin-bottom:5px; color:var(--muted);">
+          Prévia da mensagem para WhatsApp (22) 99728-8868:
+        </div>
+        <div class="wpp-preview" id="mensagemPrevia"></div>
+      </div>
+
+      <button type="button" class="btn-whatsapp" onclick="enviarWhatsApp()">
+        📲 Finalizar Pedido no WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Item adicionado!</div>
+
+  <script>
+    const CONFIG_LOJA = {
+      whatsappNumero: "5522997288868",
+      taxaEntrega: 10
+    };
+
+    const PRODUTOS_CATALOGO = [
+      {
+        id: "p1",
+        categoria: "aniversario",
+        topBadge: "Personalizável!",
+        topDark: true,
+        nome: "Bolo de Aniversário Personalizado",
+        desc: "Monte do seu jeito! Escolha o tamanho, sabor da massa fofinha, recheio cremoso zero açúcar e toppings especiais.",
+        preco: 115,
+        precoLabel: "A partir de R$ 115,00",
+        acaoTipo: "modal",
+        img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "p2",
+        categoria: "aniversario",
+        topBadge: "Pronto p/ Encomenda",
+        topDark: true,
+        nome: "Naked Cake Frutas Vermelhas Fit",
+        desc: "Massa de baunilha com amêndoas, duplo recheio de creme de baunilha zero lactose e geleia artesanal de frutas vermelhas.",
+        preco: 135,
+        precoLabel: "R$ 135,00",
+        sufixoPreco: "(Aro 15cm)",
+        acaoTipo: "add",
+        img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "p3",
+        categoria: "caixinha",
+        topBadge: "Na Caixinha • 420g",
+        topDark: false,
+        nome: "Bolo Inglês Cenoura com Calda 70%",
+        desc: "O clássico bolo compridinho na caixinha! Massa super fofinha de cenoura fresca com cobertura generosa de ganache de cacau 70% zero açúcar.",
+        preco: 36,
+        precoLabel: "R$ 36,00",
+        acaoTipo: "add",
+        img: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "p4",
+        categoria: "caixinha",
+        topBadge: "Na Caixinha • 400g",
+        topDark: false,
+        nome: "Bolo Inglês Limão Siciliano & Mirtilo",
+        desc: "Servido na caixinha artesanal. Massa leve de farinha de amêndoas com raspas de limão siciliano e glacê cítrico zero açúcar.",
+        preco: 38,
+        precoLabel: "R$ 38,00",
+        acaoTipo: "add",
+        img: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "p5",
+        categoria: "caixinha",
+        topBadge: "Na Caixinha • 410g",
+        topDark: false,
+        nome: "Bolo Inglês Banana, Nozes e Canela",
+        desc: "Adoçado naturalmente com bananas maduras, pedaços crocantes de nozes chilenas e toque de canela do Ceilão. Vai na caixinha.",
+        preco: 35,
+        precoLabel: "R$ 35,00",
+        acaoTipo: "add",
+        img: "https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "p6",
+        categoria: "caixinha",
+        topBadge: "Na Caixinha • 440g",
+        topDark: false,
+        nome: "Bolo Inglês Cacau Intenso & Avelã",
+        desc: "Para os chocólatras! Bolo compridinho úmido de cacau alcalino com creme cremoso de avelã fit na caixinha.",
+        preco: 42,
+        precoLabel: "R$ 42,00",
+        acaoTipo: "add",
+        img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "p7",
+        categoria: "doces",
+        topBadge: "Sem Culpa",
+        topDark: true,
+        nome: "Caixa 12 Brigadeiros Gourmet Fit",
+        desc: "Brigadeiros belga 70% e beijinhos de coco cremosos. Feitos com leite vegetal reduzido e xilitol.",
+        preco: 44,
+        precoLabel: "R$ 44,00",
+        sufixoPreco: "(12 unid.)",
+        acaoTipo: "add",
+        img: "https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "p8",
+        categoria: "doces",
+        topBadge: "Low Carb",
+        topDark: true,
+        nome: "Brownie Low Carb com Nozes (2 unid.)",
+        desc: "Casquinha crocante por fora e miolo por dentro. Feito com chocolate 70% zero açúcar e farinha de amêndoas.",
+        preco: 24,
+        precoLabel: "R$ 24,00",
+        sufixoPreco: "(Kit 2 unid.)",
+        acaoTipo: "add",
+        img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "p9",
+        categoria: "doces",
+        topBadge: "Refrescante",
+        topDark: true,
+        nome: "Tortinha de Morango & Creme Baunilha",
+        desc: "Base crocante sem glúten, creme patissier zero lactose e morangos frescos selecionados.",
+        preco: 22,
+        precoLabel: "R$ 22,00",
+        sufixoPreco: "(Individual)",
+        acaoTipo: "add",
+        img: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const AROS_BOLO = [
+      { id: "aro15", nome: "Aro 15cm", fatias: "Serve ~12 fatias", preco: 115 },
+      { id: "aro20", nome: "Aro 20cm", fatias: "Serve ~22 fatias", preco: 165 },
+      { id: "aro25", nome: "Aro 25cm", fatias: "Serve ~35 fatias", preco: 220 }
+    ];
+
+    const MASSAS_BOLO = [
+      "Baunilha com Amêndoas",
+      "Cacau Intenso 70%",
+      "Red Velvet Fit",
+      "Cenoura Fofinha",
+      "Nozes & Castanhas"
+    ];
+
+    const RECHEIOS_BOLO = [
+      "Brigadeiro Belga Zero Açúcar",
+      "Creme Ninho Fit com Morangos",
+      "Doce de Leite Vegano Zero",
+      "Prestígio Cremoso (Coco)",
+      "Creme de Avelã com Cacau Fit"
+    ];
+
+    let aroSelecionado = AROS_BOLO[0];
+    let massaSelecionada = MASSAS_BOLO[0];
+    let recheioSelecionado = RECHEIOS_BOLO[0];
+    let modalQuerTopping = false;
+
+    let sacola = [];
+    let slideAtual = 0;
+    const totalSlides = 4;
+    let autoPlayTimer = null;
+    let filtroAtual = "todos";
+
+    function formatarMoeda(v) {
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function mostrarToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(function() { t.classList.remove("show"); }, 2200);
+    }
+
+    /* Carrossel */
+    const viewport = document.getElementById("carouselViewport");
+    const track = document.getElementById("carouselTrack");
+    let isDragging = false;
+    let startX = 0;
+
+    function atualizarDots() {
+      const dots = document.querySelectorAll(".dot-pill");
+      dots.forEach(function(d, idx) {
+        if (idx === slideAtual) d.classList.add("active");
+        else d.classList.remove("active");
+      });
+    }
+
+    function irParaSlide(index) {
+      slideAtual = (index + totalSlides) % totalSlides;
+      track.classList.remove("dragging");
+      track.style.transform = "translateX(-" + (slideAtual * 100) + "%)";
+      atualizarDots();
+      reiniciarAutoPlay();
+    }
+
+    function reiniciarAutoPlay() {
+      if (autoPlayTimer) clearInterval(autoPlayTimer);
+      autoPlayTimer = setInterval(function() {
+        irParaSlide(slideAtual + 1);
+      }, 4200);
+    }
+
+    function iniciarArraste(clientX) {
+      isDragging = true;
+      startX = clientX;
+      track.classList.add("dragging");
+      if (autoPlayTimer) clearInterval(autoPlayTimer);
+    }
+
+    function moverArraste(clientX) {
+      if (!isDragging) return;
+      const diff = clientX - startX;
+      const width = viewport.offsetWidth;
+      const percentDiff = (diff / width) * 100;
+      const currentTranslate = -(slideAtual * 100) + percentDiff;
+      track.style.transform = "translateX(" + currentTranslate + "%)";
+    }
+
+    function finalizarArraste(clientX) {
+      if (!isDragging) return;
+      isDragging = false;
+      track.classList.remove("dragging");
+      const diff = clientX - startX;
+      if (diff < -45) irParaSlide(slideAtual + 1);
+      else if (diff > 45) irParaSlide(slideAtual - 1);
+      else irParaSlide(slideAtual);
+    }
+
+    viewport.addEventListener("touchstart", function(e) {
+      iniciarArraste(e.touches[0].clientX);
+    }, { passive: true });
+    viewport.addEventListener("touchmove", function(e) {
+      moverArraste(e.touches[0].clientX);
+    }, { passive: true });
+    viewport.addEventListener("touchend", function(e) {
+      finalizarArraste(e.changedTouches[0].clientX);
+    });
+
+    viewport.addEventListener("mousedown", function(e) {
+      if (e.target.tagName === "BUTTON") return;
+      iniciarArraste(e.clientX);
+    });
+    window.addEventListener("mousemove", function(e) {
+      moverArraste(e.clientX);
+    });
+    window.addEventListener("mouseup", function(e) {
+      if (isDragging) finalizarArraste(e.clientX);
+    });
+
+    /* Catálogo */
+    function filtrarCatalogo(cat, btn) {
+      filtroAtual = cat;
+      document.querySelectorAll(".filter-btn").forEach(function(b) {
+        b.classList.remove("active");
+      });
+      if (btn) btn.classList.add("active");
+      renderCatalogo();
+    }
+
+    function renderCatalogo() {
+      const container = document.getElementById("catalogoGrid");
+      const termo = (document.getElementById("buscaProduto").value || "").toLowerCase().trim();
+
+      const lista = PRODUTOS_CATALOGO.filter(function(item) {
+        const bateCat = filtroAtual === "todos" || item.categoria === filtroAtual;
+        const bateBusca = !termo || item.nome.toLowerCase().includes(termo) || item.desc.toLowerCase().includes(termo);
+        return bateCat && bateBusca;
+      });
+
+      if (lista.length === 0) {
+        container.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:24px 0;">Nenhum produto encontrado com esse termo.</p>';
+        return;
+      }
+
+      container.innerHTML = lista.map(function(item) {
+        const badgeClass = item.topDark ? "prod-top-badge dark" : "prod-top-badge";
+        const nomeLimpo = item.nome.replace(/'/g, "");
+        const sufixoHtml = item.sufixoPreco ? ' <span>' + item.sufixoPreco + '</span>' : "";
+        const btnHtml = item.acaoTipo === "modal"
+          ? '<button type="button" class="btn-card-action cocoa" onclick="abrirModalBolo()">🎂 Montar Bolo</button>'
+          : '<button type="button" class="btn-card-action" onclick="adicionarProduto(\'' + item.id + '\', \'' + nomeLimpo + '\', ' + item.preco + ')">+ Adicionar</button>';
+
+        return '<article class="prod-card">' +
+          '<div class="prod-img-wrap">' +
+            '<span class="' + badgeClass + '">' + item.topBadge + '</span>' +
+            '<img src="' + item.img + '" alt="' + item.nome + '">' +
+          '</div>' +
+          '<div class="prod-body">' +
+            '<div class="diet-tags">' +
+              '<span>ZERO AÇÚCAR</span>' +
+              '<span class="terra">SEM GLÚTEN</span>' +
+              '<span class="gold">ZERO LACTOSE</span>' +
+            '</div>' +
+            '<h3>' + item.nome + '</h3>' +
+            '<p>' + item.desc + '</p>' +
+            '<div class="prod-foot">' +
+              '<div class="prod-price-box">' +
+                '<small>Valor</small>' +
+                '<strong>' + item.precoLabel + sufixoHtml + '</strong>' +
+              '</div>' +
+              btnHtml +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }).join("");
+    }
+
+    /* Modal Popup Bolo de Aniversário */
+    function abrirModalBolo() {
+      renderModalOpcoes();
+      atualizarTotalModal();
+      document.getElementById("cakeModalBackdrop").classList.add("open");
+    }
+
+    function fecharModalBolo() {
+      document.getElementById("cakeModalBackdrop").classList.remove("open");
+    }
+
+    function fecharModalBoloFora(e) {
+      if (e.target.id === "cakeModalBackdrop") fecharModalBolo();
+    }
+
+    function renderModalOpcoes() {
+      document.getElementById("aroGrid").innerHTML = AROS_BOLO.map(function(a) {
+        const sel = a.id === aroSelecionado.id ? "selected" : "";
+        return '<button type="button" class="aro-card ' + sel + '" onclick="selecionarAro(\'' + a.id + '\')">' +
+          '<strong>' + a.nome + '</strong>' +
+          '<small>' + a.fatias + '</small>' +
+          '<span class="aro-price">' + formatarMoeda(a.preco) + '</span>' +
+        '</button>';
+      }).join("");
+
+      document.getElementById("massaGrid").innerHTML = MASSAS_BOLO.map(function(m) {
+        const sel = m === massaSelecionada ? "selected" : "";
+        const mEsc = m.replace(/'/g, "\\'");
+        return '<button type="button" class="choice-btn ' + sel + '" onclick="selecionarMassa(\'' + mEsc + '\')">' +
+          '<span>' + m + '</span>' +
+          '<span class="radio-ring"></span>' +
+        '</button>';
+      }).join("");
+
+      document.getElementById("recheioGrid").innerHTML = RECHEIOS_BOLO.map(function(r) {
+        const sel = r === recheioSelecionado ? "selected" : "";
+        const rEsc = r.replace(/'/g, "\\'");
+        return '<button type="button" class="choice-btn ' + sel + '" onclick="selecionarRecheio(\'' + rEsc + '\')">' +
+          '<span>' + r + '</span>' +
+          '<span class="radio-ring"></span>' +
+        '</button>';
+      }).join("");
+    }
+
+    function selecionarAro(id) {
+      aroSelecionado = AROS_BOLO.find(function(a) { return a.id === id; });
+      renderModalOpcoes();
+      atualizarTotalModal();
+    }
+
+    function selecionarMassa(m) {
+      massaSelecionada = m;
+      renderModalOpcoes();
+    }
+
+    function selecionarRecheio(r) {
+      recheioSelecionado = r;
+      renderModalOpcoes();
+    }
+
+    function setQuerTopping(sim) {
+      modalQuerTopping = sim;
+      document.getElementById("btnToppingNao").classList.toggle("active", !sim);
+      document.getElementById("btnToppingSim").classList.toggle("active", sim);
+      document.getElementById("toppingExtraArea").classList.toggle("open", sim);
+      atualizarTotalModal();
+    }
+
+    function addModalChip(txt) {
+      const area = document.getElementById("modalToppingTexto");
+      area.value = area.value ? area.value + ", " + txt : txt;
+      atualizarTotalModal();
+    }
+
+    function atualizarTotalModal() {
+      const total = aroSelecionado.preco + (modalQuerTopping ? 15 : 0);
+      document.getElementById("modalTotalBolo").textContent = formatarMoeda(total);
+    }
+
+    function confirmarBoloNoModal() {
+      const textoTop = document.getElementById("modalToppingTexto").value.trim();
+      if (modalQuerTopping && !textoTop) {
+        alert("Você escolheu adicionar toppings! Escreva o que deseja no campo de descrição.");
+        document.getElementById("modalToppingTexto").focus();
+        return;
+      }
+
+      const preco = aroSelecionado.preco + (modalQuerTopping ? 15 : 0);
+      const detalhes = aroSelecionado.nome + " (" + aroSelecionado.fatias + ") • Massa: " + massaSelecionada + " • Recheio: " + recheioSelecionado + (modalQuerTopping ? " • Toppings: " + textoTop : " • Sem toppings");
+
+      sacola.push({
+        uid: "bolo_" + Date.now(),
+        nome: "Bolo de Aniversário Sob Medida",
+        detalhes: detalhes,
+        preco: preco,
+        qtd: 1
+      });
+
+      fecharModalBolo();
+      atualizarSacola();
+      mostrarToast("🎂 Bolo adicionado ao pedido!");
+    }
+
+    /* Sacola e WhatsApp */
+    function adicionarProduto(id, nome, preco) {
+      const existente = sacola.find(function(i) { return i.uid === id; });
+      if (existente) {
+        existente.qtd += 1;
+      } else {
+        sacola.push({
+          uid: id,
+          nome: nome,
+          detalhes: "Zero Açúcar • Sem Glúten • Zero Lactose",
+          preco: preco,
+          qtd: 1
+        });
+      }
+      atualizarSacola();
+      mostrarToast("✓ " + nome + " adicionado!");
+    }
+
+    function alterarQtd(idx, delta) {
+      sacola[idx].qtd += delta;
+      if (sacola[idx].qtd <= 0) sacola.splice(idx, 1);
+      atualizarSacola();
+    }
+
+    function mudarEntrega() {
+      const tipo = document.getElementById("tipoEntrega").value;
+      document.getElementById("enderecoGroup").style.display = tipo === "Entrega" ? "block" : "none";
+      atualizarSacola();
+    }
+
+    function calcularTotais() {
+      const subtotal = sacola.reduce(function(acc, item) { return acc + item.preco * item.qtd; }, 0);
+      const tipo = document.getElementById("tipoEntrega").value;
+      const frete = (sacola.length > 0 && tipo === "Entrega") ? CONFIG_LOJA.taxaEntrega : 0;
+      return { subtotal: subtotal, frete: frete, total: subtotal + frete };
+    }
+
+    function atualizarSacola() {
+      const totalItens = sacola.reduce(function(acc, i) { return acc + i.qtd; }, 0);
+      const totais = calcularTotais();
+
+      document.getElementById("topCount").textContent = totalItens;
+      document.getElementById("mobileCount").textContent = totalItens;
+      document.getElementById("mobileTotal").textContent = formatarMoeda(totais.total);
+      document.getElementById("cartSubtotal").textContent = formatarMoeda(totais.subtotal);
+      document.getElementById("cartFrete").textContent = totais.frete === 0 ? "Grátis" : formatarMoeda(totais.frete);
+      document.getElementById("cartTotal").textContent = formatarMoeda(totais.total);
+
+      const listEl = document.getElementById("cartItemsList");
+      if (sacola.length === 0) {
+        listEl.innerHTML = '<p style="color:var(--muted); text-align:center; padding:16px 0; font-size:0.88rem;">Sua sacola está vazia. Escolha seus doces ou monte um bolo!</p>';
+      } else {
+        listEl.innerHTML = sacola.map(function(item, idx) {
+          return '<div class="bag-row">' +
+            '<div>' +
+              '<strong>' + item.nome + '</strong>' +
+              '<small>' + item.detalhes + '</small>' +
+              '<strong style="color:var(--primary); margin-top:4px;">' + formatarMoeda(item.preco * item.qtd) + '</strong>' +
+            '</div>' +
+            '<div class="qty-ctrl">' +
+              '<button type="button" class="qty-b" onclick="alterarQtd(' + idx + ', -1)">-</button>' +
+              '<span>' + item.qtd + '</span>' +
+              '<button type="button" class="qty-b" onclick="alterarQtd(' + idx + ', 1)">+</button>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      atualizarPreviaMensagem();
+    }
+
+   function gerarTextoWhatsApp() {
+      const nome = document.getElementById("clienteNome").value.trim();
+      const tipoEntrega = document.getElementById("tipoEntrega").value;
+      const endereco = document.getElementById("clienteEndereco").value.trim();
+      const dataRaw = document.getElementById("dataEntrega").value;
+      const hora = document.getElementById("horaEntrega").value;
+      const pagamentoEl = document.getElementById("formaPagamento");
+      const pagamento = pagamentoEl ? pagamentoEl.value : "Pix";
+      const obs = document.getElementById("obsPedido").value.trim();
+
+      const dataFormatada = dataRaw ? dataRaw.split("-").reverse().join("/") : "Não informada";
+      const horarioFormatado = hora || "Não informado";
+      const totais = calcularTotais();
+      const nomeLoja = (typeof CONFIG_LOJA !== "undefined" && CONFIG_LOJA.nome) ? CONFIG_LOJA.nome : "Sabor Fit";
+
+      let msg = `*NOVO PEDIDO - ${nomeLoja.toUpperCase()}*\n`;
+      msg += `_Culinária saudável e inclusiva (Zero Açúcar, Sem Glúten e Zero Lactose)_\n\n`;
+
+      msg += `*Cliente:* ${nome || "Não informado"}\n`;
+      msg += `*Data:* ${dataFormatada} às *${horarioFormatado}*\n`;
+
+      if (tipoEntrega === "Entrega") {
+        msg += `*Recebimento:* Entrega\n`;
+        msg += `*Endereço:* ${endereco || "Não informado"}\n`;
+      } else {
+        msg += `*Recebimento:* Retirada no Local\n`;
+      }
+
+      msg += `\n*ITENS DO PEDIDO*\n`;
+      msg += `----------------------------------\n`;
+
+      if (sacola.length === 0) {
+        msg += `_Nenhum item na sacola ainda_\n`;
+      } else {
+        sacola.forEach((item, idx) => {
+          msg += `*${idx + 1}. ${item.qtd}x ${item.nome}* — ${formatarMoeda(item.preco * item.qtd)}\n`;
+          if (item.detalhes && typeof item.detalhes === "object") {
+            msg += `   - Tamanho: ${item.detalhes.tamanho}\n`;
+            msg += `   - Massa: ${item.detalhes.massa}\n`;
+            msg += `   - Recheio: ${item.detalhes.recheio}\n`;
+            msg += `   - Toppings: ${item.detalhes.toppings}\n`;
+          } else if (item.detalhes) {
+            msg += `   _${item.detalhes}_\n`;
+          }
+        });
+      }
+
+      msg += `----------------------------------\n`;
+      msg += `*Subtotal:* ${formatarMoeda(totais.subtotal)}\n`;
+      if (tipoEntrega === "Entrega" && sacola.length > 0) {
+        msg += `*Taxa de Entrega (est.):* ${formatarMoeda(totais.frete)}\n`;
+      }
+      msg += `*TOTAL ESTIMADO:* *${formatarMoeda(totais.total)}*\n\n`;
+      msg += `*Pagamento:* ${pagamento}\n`;
+
+      if (obs) {
+        msg += `*Observações:* ${obs}\n`;
+      }
+
+      msg += `\nAguardo a confirmação do pedido!`;
+
+      return msg;
+    }
+
+    function atualizarPreviaMensagem() {
+      document.getElementById("mensagemPrevia").textContent = gerarTextoWhatsApp();
+    }
+
+    async function enviarWhatsApp() {
+      if (sacola.length === 0) {
+        alert("Adicione pelo menos um produto à sacola antes de enviar o pedido.");
+        return;
+      }
+      const nome = document.getElementById("clienteNome").value.trim();
+      const tipo = document.getElementById("tipoEntrega").value;
+      const endereco = document.getElementById("clienteEndereco").value.trim();
+      const data = document.getElementById("dataEntrega").value;
+      const hora = document.getElementById("horaEntrega").value;
+
+      if (!nome || !data || !hora || (tipo === "Entrega" && !endereco)) {
+        alert("Por favor, preencha seu nome, endereço (se entrega), data e horário desejado.");
+        return;
+      }
+
+      const textoBruto = gerarTextoWhatsApp();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(textoBruto);
+        } catch (_) {}
+      }
+
+      const url = "https://wa.me/" + CONFIG_LOJA.whatsappNumero + "?text=" + encodeURIComponent(textoBruto);
+      window.open(url, "_blank");
+    }
+
+    function abrirSacola() {
+      document.getElementById("drawerBackdrop").classList.add("open");
+      atualizarSacola();
+    }
+
+    function fecharSacola() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    }
+
+    function fecharSacolaFora(e) {
+      if (e.target.id === "drawerBackdrop") fecharSacola();
+    }
+
+    /* Inicializar */
+    renderCatalogo();
+    atualizarSacola();
+    reiniciarAutoPlay();
+  </script>
+</body>
+</html>
